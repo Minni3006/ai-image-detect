@@ -1,0 +1,23 @@
+Final Test Evaluation — AI-Generated Image Detector
+============================================================
+Checkpoint epoch : 2
+Val F1 (saved)   : 0.8211
+Test set size    : 20,000 images
+Device           : cuda
+Seed             : 42
+============================================================
+
+              precision    recall  f1-score   support
+
+        REAL     0.8335    0.7936    0.8131     10000
+AI-GENERATED     0.8030    0.8415    0.8218     10000
+
+    accuracy                         0.8175     20000
+   macro avg     0.8183    0.8175    0.8174     20000
+weighted avg     0.8183    0.8175    0.8174     20000
+
+ROC-AUC : 0.8996
+
+Confusion Matrix:
+  TN=7936  FP=2064
+  FN=1585  TP=8415

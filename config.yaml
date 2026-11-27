@@ -1,0 +1,96 @@
+# =============================================================
+# Central Configuration — AI Generated Image Detector
+# =============================================================
+# All paths are relative to the project root.
+# Do NOT hard-code absolute paths anywhere in the codebase.
+# =============================================================
+
+project:
+  name: "AI Generated Image Detector"
+  version: "1.0.0"
+  seed: 42
+
+# ── Dataset paths ────────────────────────────────────────────
+data:
+  # Portable default. Set CIFAKE_ROOT when the extracted dataset lives elsewhere.
+  cifake_root:   "data/raw"
+
+  raw_dir:       "data/raw"
+  processed_dir: "data/processed"
+  train_dir:     "data/train"
+  val_dir:       "data/val"
+  test_dir:      "data/test"
+
+  # Subfolder names inside cifake_root/train/ and cifake_root/test/
+  # These are the ORIGINAL CIFAKE folder names (not renamed)
+  cifake_real:   "REAL"
+  cifake_fake:   "FAKE"
+
+  # Class names used by the model (index 0 = REAL, index 1 = AI-GENERATED)
+  class_names:   ["REAL", "AI-GENERATED"]
+  supported_formats: [".jpg", ".jpeg", ".png", ".webp"]
+
+  # Split of CIFAKE train (100,000) into train/val
+  # 0.85 => ~85,000 train | 0.15 => ~15,000 val
+  train_ratio: 0.85
+  val_ratio:   0.15
+
+  # DataLoader workers (0 = main process, safe on Windows)
+  num_workers: 0
+
+# ── Image preprocessing ───────────────────────────────────────
+image:
+  input_size: 224        # ResNet-18 expects 224 x 224
+  crop_size:  224
+  mean: [0.485, 0.456, 0.406]   # ImageNet mean (RGB)
+  std:  [0.229, 0.224, 0.225]   # ImageNet std  (RGB)
+
+# ── Training augmentation (applied to train split only) ───────
+augmentation:
+  random_resized_crop:   224
+  horizontal_flip_prob:  0.5
+  rotation_degrees:      10
+
+# ── Robust augmentation (optional — separate experiment only) ──
+# Enable robust_training: true in training block to activate.
+# These augmentations simulate real-world image degradation.
+# Do NOT enable for the baseline CIFAKE experiment.
+# Train and evaluate separately; never overwrite baseline results.
+robust_augmentation:
+  enabled:              false   # set true only for robust experiment
+  jpeg_compression:     true    # simulate JPEG artefacts (quality 50-95)
+  blur:                 true    # Gaussian blur (sigma 0-1.5)
+  brightness:           true    # ±30% brightness variation
+  contrast:             true    # ±30% contrast variation
+  noise:                false   # Gaussian noise (experimental)
+
+# ── Model ─────────────────────────────────────────────────────
+model:
+  name:              "resnet18"
+  pretrained:        true
+  num_classes:       2
+  freeze_backbone:   true   # true = only train the classifier head initially
+  unfreeze_after_epoch: 5   # set to null to never unfreeze the backbone
+
+# ── Training hyperparameters ──────────────────────────────────
+training:
+  batch_size:               32
+  epochs:                   20
+  optimizer:                "adamw"   # options: adamw, adam
+  learning_rate:            0.001
+  weight_decay:             0.0001
+  scheduler:                "step"    # options: step, cosine, none
+  scheduler_step_size:      7
+  scheduler_gamma:          0.1
+  early_stopping_patience:  5
+  save_best_metric:         "val_f1"  # options: val_f1, val_loss
+
+# ── Output paths (relative to project root) ───────────────────
+output:
+  models_dir:        "models"
+  best_model_path:   "models/best_model.pth"
+  final_model_path:  "models/final_model.pth"
+  history_path:      "results/metrics/training_history.json"
+  metrics_path:      "results/metrics/evaluation_metrics.json"
+  figures_dir:       "results/figures"
+  predictions_dir:   "results/predictions"

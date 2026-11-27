@@ -1,0 +1,42 @@
+# Virtual environment
+.venv/
+venv/
+env/
+
+# Python cache
+__pycache__/
+*.py[cod]
+*.pyo
+
+# Model checkpoints (large files)
+models/*.pth
+
+# Data (do not commit raw images)
+data/raw/
+data/processed/
+data/train/
+data/val/
+data/test/
+
+# Results
+results/figures/
+results/predictions/
+
+# Keep metrics (small JSON/CSV files)
+!results/metrics/
+
+# IDE
+.vscode/
+.idea/
+*.code-workspace
+
+# OS
+.DS_Store
+Thumbs.db
+*.log
+.cache/
+.pytest_cache/
+
+# Jupyter
+.ipynb_checkpoints/
+*.ipynb

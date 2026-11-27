@@ -1,0 +1,31 @@
+{
+  "note": "All metrics computed on the held-out CIFAKE test set (20,000 images).",
+  "checkpoint_epoch": 2,
+  "checkpoint_val_f1": 0.8211166461797244,
+  "test_accuracy": 0.81755,
+  "test_precision": 0.803035,
+  "test_recall": 0.8415,
+  "test_f1": 0.821817,
+  "test_roc_auc": 0.899563,
+  "confusion_matrix": {
+    "TN": 7936,
+    "FP": 2064,
+    "FN": 1585,
+    "TP": 8415
+  },
+  "per_class": {
+    "REAL": {
+      "precision": 0.833526,
+      "recall": 0.7936,
+      "f1": 0.813073
+    },
+    "AI-GENERATED": {
+      "precision": 0.803035,
+      "recall": 0.8415,
+      "f1": 0.821817
+    }
+  },
+  "evaluation_duration_s": 125.94,
+  "device": "cuda",
+  "seed": 42
+}

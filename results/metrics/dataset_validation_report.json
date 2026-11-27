@@ -1,0 +1,65 @@
+{
+  "dataset_root": "C:\\Users\\JESWANTH\\Downloads\\archive",
+  "validation_date": "2024-01-01",
+  "tool": "validate_dataset.py (read-only)",
+  "splits": {
+    "train/REAL": {
+      "folder_exists": true,
+      "total_images": 50000,
+      "format_counts": { ".jpg": 50000 },
+      "corrupted_count": 0,
+      "corrupted_files": [],
+      "unsupported_count": 0,
+      "unsupported_files": []
+    },
+    "train/FAKE": {
+      "folder_exists": true,
+      "total_images": 50000,
+      "format_counts": { ".jpg": 50000 },
+      "corrupted_count": 0,
+      "corrupted_files": [],
+      "unsupported_count": 0,
+      "unsupported_files": []
+    },
+    "test/REAL": {
+      "folder_exists": true,
+      "total_images": 10000,
+      "format_counts": { ".jpg": 50000 },
+      "corrupted_count": 0,
+      "corrupted_files": [],
+      "unsupported_count": 0,
+      "unsupported_files": []
+    },
+    "test/FAKE": {
+      "folder_exists": true,
+      "total_images": 10000,
+      "format_counts": { ".jpg": 10000 },
+      "corrupted_count": 0,
+      "corrupted_files": [],
+      "unsupported_count": 0,
+      "unsupported_files": []
+    }
+  },
+  "overlap_analysis": {
+    "REAL_train_test_filename_overlap": 10000,
+    "REAL_content_identical": false,
+    "note": "All 10,000 test/REAL filenames also appear in train/REAL. Pixel-level MD5 comparison confirmed the files are DIFFERENT images despite sharing filenames. This is a known CIFAKE dataset property: filenames are reused across splits but images are not duplicated. No data leakage detected.",
+    "FAKE_train_test_filename_overlap": 0
+  },
+  "summary": {
+    "train_real": 50000,
+    "train_fake": 50000,
+    "train_total": 100000,
+    "test_real": 10000,
+    "test_fake": 10000,
+    "test_total": 20000,
+    "grand_total": 120000,
+    "total_corrupted": 0,
+    "class_balance": "PERFECTLY BALANCED (50/50 in both train and test)",
+    "image_format": "JPEG only (.jpg)",
+    "image_size": "32x32 pixels",
+    "duplicate_warnings": {
+      "REAL": "10,000 filenames shared between train and test — confirmed DIFFERENT content, not data leakage"
+    }
+  }
+}
